@@ -1,0 +1,27 @@
+# Configuração da API. Nenhum segredo fica neste arquivo:
+# todos os valores sensíveis vêm de variáveis de ambiente (ver .env.example).
+spring:
+  application:
+    name: gordinapp
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # o esquema é criado pelo Flyway, nunca pelo Hibernate
+  flyway:
+    enabled: true
+
+server:
+  error:
+    include-stacktrace: never   # não expor detalhes internos em respostas de erro
+    include-message: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}            # mínimo de 32 caracteres aleatórios
+    expiracao-minutos: ${JWT_EXPIRACAO_MINUTOS:480}
+  cors:
+    origens-permitidas: ${CORS_ORIGENS:http://localhost:5173}

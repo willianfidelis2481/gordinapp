@@ -1,0 +1,36 @@
+# Ambiente completo: banco + API + front-end.
+# Uso: cp .env.example .env  (preencha)  &&  docker compose up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - dados_db:/var/lib/postgresql/data
+    # Sem "ports": o banco só é acessível pela rede interna do Docker.
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8080:8080"   # exposto só na própria máquina; acesso externo via Nginx
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+
+volumes:
+  dados_db:
