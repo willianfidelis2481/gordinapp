@@ -20,8 +20,12 @@ server:
     include-message: never
 
 app:
+  fuso-horario: America/Sao_Paulo
   jwt:
     secret: ${JWT_SECRET}            # mínimo de 32 caracteres aleatórios
     expiracao-minutos: ${JWT_EXPIRACAO_MINUTOS:480}
   cors:
     origens-permitidas: ${CORS_ORIGENS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}

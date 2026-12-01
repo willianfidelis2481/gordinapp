@@ -1,0 +1,16 @@
+# Perfil usado só pelos testes de integração (*IT).
+# Banco de teste descartável: os valores padrão abaixo servem apenas para o PostgreSQL local de testes
+# (docker compose -f docker-compose.test.yml up -d) e podem ser trocados pelas variáveis TEST_DB_*.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/gordinapp_test}
+    username: ${TEST_DB_USER:gordinapp}
+    password: ${TEST_DB_PASSWORD:gordinapp_test}
+
+app:
+  jwt:
+    # chave aleatória gerada a cada execução: nenhum segredo fixo no repositório
+    secret: ${random.value}${random.value}
+  admin:
+    email: ""
+    senha: ""
