@@ -1,0 +1,19 @@
+Execução 1 do teste E2E (e2e/fluxo-e2e.mjs) – 30/11/2026
+Resultado copiado da saída do terminal:
+
+✔ CT45 Login com senha errada mostra mensagem genérica
+✔ CT46 Login correto abre o painel do dia
+✔ CT47 Cadastro de sabores, vendedores e carrinhos pela interface
+✔ CT48 RN07 na tela: carrinho em manutenção não aparece para saída
+✘ CT49 Registrar saída do C01 com João (20 coco, 15 chocolate)
+   locator.waitFor: Error: strict mode violation: getByText('Na rua') resolved to 2 elements:
+✔ CT50 RN03 na tela: devolução maior que a saída bloqueia o botão
+✔ CT51 Devolução correta gera o acerto: bruto R$ 76,00, comissão R$ 14,00, líquido R$ 62,00
+✔ CT52 Pagamento parcial (R$ 20) e depois o restante quita o acerto
+✔ CT53 Painel atualizado: vendido R$ 76,00, 28 picolés e nenhum pendente
+
+8 de 9 casos E2E passaram.
+
+Análise: defeito D03 no script de teste (não no sistema). O localizador getByText('Na rua')
+encontrou a etiqueta do carrinho e também o rótulo "Carrinhos na rua" do indicador.
+Correção: localizar a etiqueta pela classe .tag com o texto exato "Na rua".
