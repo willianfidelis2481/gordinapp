@@ -1,0 +1,51 @@
+Execução final dos testes do back-end – 30/11/2026 21:17 – comando: mvn -B verify
+
+== Resumo por classe (Surefire = unitários, Failsafe = integração com PostgreSQL)
+  cadastro.service.CarrinhoServiceTest: 3 testes, 0 falhas, 0 erros, 0 ignorados
+  seguranca.SegurancaConfigTest: 1 testes, 0 falhas, 0 erros, 0 ignorados
+  seguranca.service.AuthServiceTest: 5 testes, 0 falhas, 0 erros, 0 ignorados
+  operacao.service.SaidaServiceTest: 2 testes, 0 falhas, 0 erros, 0 ignorados
+  operacao.domain.SaidaTest: 12 testes, 0 falhas, 0 erros, 0 ignorados
+  financeiro.domain.AcertoTest: 7 testes, 0 falhas, 0 erros, 0 ignorados
+  integracao.FluxoApiIT: 11 testes, 0 falhas, 0 erros, 0 ignorados
+
+  Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+  Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+  BUILD SUCCESS
+
+== Cobertura (JaCoCo)
+  testes unitários: instruções 41%, desvios (if/else) 56%
+  testes de integração: instruções 83%, desvios (if/else) 52%
+
+== Nomes dos testes executados
+  [ok] pagamentosSimultaneos
+  [ok] codigoDuplicado
+  [ok] slugAleatorio
+  [ok] manutencaoComCarrinhoNaRua
+  [ok] pagamentoTotal
+  [ok] acertoDeSaidaAberta
+  [ok] pagamentoEmAcertoQuitado
+  [ok] pagamentoMaiorQueSaldo
+  [ok] nadaVendido
+  [ok] calculoDoAcerto
+  [ok] pagamentoParcial
+  [ok] devolvidoMaisAvariaMaiorQueSaida
+  [ok] vendedorInativo
+  [ok] carrinhoEmManutencaoNaoSai
+  [ok] devolucaoMaiorQueSaida
+  [ok] devolucaoDuplicada
+  [ok] saborRepetido
+  [ok] calculoDoVendido
+  [ok] devolucaoIncompleta
+  [ok] precoCongeladoNaSaida
+  [ok] produtoDeFora
+  [ok] produtoInativo
+  [ok] quantidadeZero
+  [ok] vendedorJaComCarrinho
+  [ok] carrinhoJaNaRua
+  [ok] segredoCurto
+  [ok] bloqueioPorForcaBruta
+  [ok] usuarioInativo
+  [ok] loginCorreto
+  [ok] bloqueioExpira
+  [ok] mensagemGenerica
