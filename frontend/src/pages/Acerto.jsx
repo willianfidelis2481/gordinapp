@@ -11,7 +11,7 @@ const STATUS = { PENDENTE: ['Pendente', 'tag-erro'], PARCIAL: ['Parcial', 'tag-a
 
 export default function Acerto() {
   const { id } = useParams();
-  const { dados, erro: erroCarga } = useCarregar(() => api(`/acertos/${id}`), [id]);
+  const { dados, erro: erroCarga, carregando } = useCarregar(() => api(`/acertos/${id}`), [id]);
   const [acerto, setAcerto] = useState(null);
   const [forma, setForma] = useState('PIX');
   const [valor, setValor] = useState('');
@@ -52,6 +52,7 @@ export default function Acerto() {
             subtitulo={a ? `Carrinho ${a.carrinhoCodigo} · ${formatarDataHora(a.dataHoraSaida)}` : ''} voltar="/painel" />
       <div className="pagina">
         <Aviso erro={erroCarga} />
+        {carregando && !a && <p className="vazio" role="status">Carregando…</p>}
         {a && (
           <>
             <section className="card">
