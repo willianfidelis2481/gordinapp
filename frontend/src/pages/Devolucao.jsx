@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../services/api.js';
 import { useCarregar } from '../hooks/useCarregar.js';
@@ -10,13 +10,18 @@ import Aviso from '../components/Aviso.jsx';
 export default function Devolucao() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { dados: saida, erro: erroCarga } = useCarregar(() => api(`/saidas/${id}`), [id]);
+  const { dados: saida, erro: erroCarga, carregando } = useCarregar(() => api(`/saidas/${id}`), [id]);
   const [itens, setItens] = useState([]);
   const [erro, setErro] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
+  // Preenche os campos uma única vez por saída: nunca apaga o que o usuário já digitou (D06).
+  const saidaPreenchida = useRef(null);
   useEffect(() => {
-    if (saida) setItens(saida.itens.map((i) => ({ ...i, devolvida: 0, avaria: 0 })));
+    if (saida && saidaPreenchida.current !== saida.id) {
+      saidaPreenchida.current = saida.id;
+      setItens(saida.itens.map((i) => ({ ...i, devolvida: 0, avaria: 0 })));
+    }
   }, [saida]);
 
   const errosItens = validarDevolucao(itens);
@@ -52,6 +57,7 @@ export default function Devolucao() {
             voltar="/painel" />
       <form className="pagina" onSubmit={calcular}>
         <Aviso erro={erroCarga} />
+        {carregando && !saida && <p className="vazio" role="status">Carregando…</p>}
         {fechada && <Aviso erro={new Error('Esta saída já foi fechada.')} />}
         {saida && !fechada && (
           <>

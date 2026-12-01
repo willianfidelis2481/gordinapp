@@ -9,7 +9,7 @@ import Quantidade from '../components/Quantidade.jsx';
 
 export default function NovaSaida() {
   const navigate = useNavigate();
-  const { dados, erro: erroCarga } = useCarregar(async () => {
+  const { dados, erro: erroCarga, carregando } = useCarregar(async () => {
     const [carrinhos, vendedores, produtos, abertas] = await Promise.all([
       api('/carrinhos'), api('/vendedores'), api('/produtos'), api('/saidas/abertas'),
     ]);
@@ -66,6 +66,7 @@ export default function NovaSaida() {
       <Topo titulo="Nova saída" voltar="/painel" />
       <form className="pagina" onSubmit={registrar}>
         <Aviso erro={erroCarga} />
+        {carregando && !opcoes && <p className="vazio" role="status">Carregando…</p>}
         {opcoes && (
           <>
             <label>Carrinho

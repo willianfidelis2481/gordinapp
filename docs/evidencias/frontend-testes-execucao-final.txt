@@ -1,0 +1,17 @@
+Execução final dos testes do front-end – 30/11/2026 21:17 – comando: npm test
+
+ RUN  v5.1.2 /home/claude/gordinapp/frontend
+ ✓ src/utils/formato.test.js > formatação > CT43 – moeda em real com vírgula 2ms
+ ✓ src/utils/formato.test.js > formatação > CT44 – data e hora curtas 0ms
+ ✓ src/utils/devolucao.test.js > validarDevolucao (RN03 no navegador) > CT38 – aceita devolução dentro do limite 1ms
+ ✓ src/utils/devolucao.test.js > validarDevolucao (RN03 no navegador) > CT39 – acusa devolução maior que a saída no item certo 0ms
+ ✓ src/utils/devolucao.test.js > validarDevolucao (RN03 no navegador) > CT40 – soma devolvido + avaria 0ms
+ ✓ src/utils/devolucao.test.js > validarDevolucao (RN03 no navegador) > CT41 – recusa campo vazio, negativo ou decimal 0ms
+ ✓ src/utils/devolucao.test.js > qtdVendida (RN04) > CT42 – vendido = saída − devolvido − avaria 0ms
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  21:17:45
+   Duration  244ms (import 53%, transform 21%, tests 14%, worker 12%)
+
+== npm audit
+found 0 vulnerabilities

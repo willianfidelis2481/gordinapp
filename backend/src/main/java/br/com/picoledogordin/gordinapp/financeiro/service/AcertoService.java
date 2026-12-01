@@ -34,7 +34,8 @@ public class AcertoService {
 
     @Transactional
     public AcertoResponse registrarPagamento(Long id, PagamentoRequest req) {
-        var acerto = buscar(id);
+        var acerto = repository.buscarComTrava(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Acerto", id));
         acerto.registrarPagamento(req.valor(), req.formaPagamento(), LocalDateTime.now(relogio));
         return AcertoResponse.de(acerto);
     }

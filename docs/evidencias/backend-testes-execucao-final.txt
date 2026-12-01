@@ -1,0 +1,62 @@
+Execução final dos testes do back-end – 30/11/2026 21:25 – comando: mvn -B verify
+
+== Resumo por classe (Surefire = unitários, Failsafe = integração com PostgreSQL)
+  cadastro.service.CarrinhoServiceTest: 3 testes, 0 falhas, 0 erros, 0 ignorados
+  seguranca.SegurancaConfigTest: 1 testes, 0 falhas, 0 erros, 0 ignorados
+  seguranca.service.AuthServiceTest: 5 testes, 0 falhas, 0 erros, 0 ignorados
+  operacao.service.SaidaServiceTest: 2 testes, 0 falhas, 0 erros, 0 ignorados
+  operacao.domain.SaidaTest: 12 testes, 0 falhas, 0 erros, 0 ignorados
+  financeiro.domain.AcertoTest: 7 testes, 0 falhas, 0 erros, 0 ignorados
+  integracao.FluxoApiIT: 12 testes, 0 falhas, 0 erros, 0 ignorados
+
+  Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+  Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+  BUILD SUCCESS
+
+== Cobertura (JaCoCo)
+  testes unitários: instruções 41%, desvios (if/else) 56%
+  testes de integração: instruções 85%, desvios (if/else) 59%
+
+== Testes executados
+  [ok] CT37 – registro inexistente → 404 sem detalhes internos
+  [ok] CT34 – dados inválidos → 400 com a lista de campos
+  [ok] CT35 – duas saídas simultâneas do mesmo carrinho: só uma é gravada
+  [ok] CT54 – 10 pagamentos simultâneos de R$ 5,00: todos precisam ser somados (R$ 50,00)
+  [ok] CT29 – token adulterado é rejeitado (401)
+  [ok] CT31 – fluxo completo: saída → devolução → acerto → pagamentos até PAGO
+  [ok] CT32 – RN01 pela API: segunda saída do mesmo carrinho → 422
+  [ok] CT33 – RN02 pela API: vendedor com carrinho na rua não pega outro → 422
+  [ok] CT36 – RN07 pela API: carrinho em manutenção não sai → 422
+  [ok] CT30 – login: senha errada → 401 genérico; senha certa → 200 com token
+  [ok] CT58 – S1 pela API: a 6ª senha errada seguida recebe 429 (bloqueio temporário)
+  [ok] CT28 – rotas protegidas sem token respondem 401
+  [ok] CT24 – não permite dois carrinhos com o mesmo código (ignora maiúsculas)
+  [ok] CT26 – o slug público tem parte aleatória e não se repete
+  [ok] CT25 – carrinho na rua não pode ir para manutenção antes da devolução
+  [ok] CT14 – pagamentos que completam o líquido quitam o acerto
+  [ok] CT18 – não se gera acerto de saída ainda aberta
+  [ok] CT16 – acerto quitado não recebe novo pagamento
+  [ok] CT15 – pagamento maior que o saldo é recusado
+  [ok] CT17 – se nada foi vendido, o acerto já nasce PAGO (líquido zero)
+  [ok] CT12 – RN05: líquido = bruto − comissão (76,00 − 14,00 = 62,00)
+  [ok] CT13 – pagamento parcial deixa o acerto PARCIAL com saldo
+  [ok] CT07b – RN03: devolvido + avaria também não pode passar da saída
+  [ok] CT03 – vendedor inativo não pode receber carrinho
+  [ok] CT02 – RN07: carrinho em manutenção não pode sair
+  [ok] CT07 – RN03: devolução maior que a saída é bloqueada e a saída continua aberta
+  [ok] CT10 – não é possível devolver uma saída já fechada
+  [ok] CT05 – o mesmo sabor não pode ser informado duas vezes
+  [ok] CT08 – RN04: vendido = saída − devolvido − avaria
+  [ok] CT09 – todos os sabores da saída precisam ser informados na devolução
+  [ok] CT01 – RN06: o item guarda o preço da saída; mudar o produto depois não altera o item
+  [ok] CT11 – produto que não saiu no carrinho não pode ser devolvido
+  [ok] CT04 – produto inativo não entra na saída
+  [ok] CT06 – quantidade de saída deve ser maior que zero
+  [ok] CT20 – RN02: vendedor que já está com um carrinho não pega outro
+  [ok] CT19 – RN01: carrinho com saída aberta não sai de novo e nada é gravado
+  [ok] CT27 – a API não inicia com JWT_SECRET curto (menos de 32 caracteres)
+  [ok] CT55 – S1: após 5 senhas erradas o login fica bloqueado, mesmo com a senha certa
+  [ok] CT22 – usuário inativo não consegue entrar mesmo com a senha certa
+  [ok] CT23 – login correto devolve token, nome e perfil
+  [ok] CT56 – S1: o bloqueio termina depois de 15 minutos
+  [ok] CT21 – e-mail inexistente e senha errada recebem a MESMA mensagem genérica

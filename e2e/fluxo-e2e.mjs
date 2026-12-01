@@ -20,6 +20,7 @@ async function caso(id, descricao, passos) {
     console.log(`✔ ${id} ${descricao}`);
   } catch (e) {
     resultados.push({ id, descricao, ok: false, erro: e.message });
+    await pagina.screenshot({ path: `${PASTA}/FALHA-${id}.png`, fullPage: true }).catch(() => {});
     console.log(`✘ ${id} ${descricao}\n   ${e.message.split('\n')[0]}`);
   }
 }
@@ -29,6 +30,12 @@ function esperar(condicao, mensagem) {
 
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+// Opcional: simula rede lenta atrasando todas as respostas da API (ex.: E2E_ATRASO_MS=400).
+const ATRASO = Number(process.env.E2E_ATRASO_MS ?? 0);
+if (ATRASO > 0) {
+  await pagina.route('**/api/**', async (rota) => { await new Promise((r) => setTimeout(r, ATRASO)); await rota.continue(); });
+  console.log(`(rede lenta simulada: ${ATRASO} ms por requisição)`);
+}
 const print = (nome) => pagina.screenshot({ path: `${PASTA}/${nome}.png`, fullPage: true });
 const texto = () => pagina.locator('body').innerText();
 
@@ -84,6 +91,8 @@ await caso('CT47', 'Cadastro de sabores, vendedores e carrinhos pela interface',
 await caso('CT48', 'RN07 na tela: carrinho em manutenção não aparece para saída', async () => {
   await pagina.getByRole('link', { name: 'Nova saída' }).first().click();
   await pagina.getByRole('heading', { name: 'Nova saída' }).waitFor();
+  // D07: esperar os dados chegarem antes de ler as opções
+  await pagina.getByLabel('Carrinho').locator('option', { hasText: 'C01' }).waitFor({ state: 'attached' });
   const opcoes = await pagina.getByLabel('Carrinho').locator('option').allInnerTexts();
   esperar(opcoes.some((o) => o.includes('C01')), 'C01 deveria aparecer');
   esperar(!opcoes.some((o) => o.includes('C02')), 'C02 (manutenção) não deveria aparecer');
@@ -118,6 +127,7 @@ await caso('CT51', 'Devolução correta gera o acerto: bruto R$ 76,00, comissão
   await pagina.getByLabel('Chocolate devolvido').fill('3');
   await pagina.getByRole('button', { name: 'Calcular acerto' }).click();
   await pagina.getByRole('heading', { name: /Acerto/ }).waitFor();
+  await pagina.getByText('A receber').waitFor(); // D07: esperar o acerto carregar antes de conferir
   const t = await texto();
   esperar(t.includes('R$ 76,00') && t.includes('R$ 14,00') && t.includes('R$ 62,00'), 'valores do acerto incorretos');
   await print('08-acerto-calculado');
@@ -138,6 +148,7 @@ await caso('CT53', 'Painel atualizado: vendido R$ 76,00, 28 picolés e nenhum pe
   await pagina.getByRole('link', { name: 'Voltar ao painel' }).click();
   await pagina.getByRole('heading', { name: 'Painel do dia' }).waitFor();
   await pagina.getByText('Nenhum acerto pendente.').waitFor();
+  await pagina.getByText('R$ 76,00').waitFor(); // D07: esperar o indicador atualizar
   const t = await texto();
   esperar(t.includes('R$ 76,00') && t.includes('28'), 'indicadores do painel incorretos');
   await print('11-painel-final');

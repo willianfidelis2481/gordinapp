@@ -212,4 +212,39 @@ class FluxoApiIT {
         assertThat(r.status()).isEqualTo(404);
         assertThat(r.corpo().toString()).doesNotContain("Exception", "at br.com");
     }
+
+    @Test
+    @DisplayName("CT54 – 10 pagamentos simultâneos de R$ 5,00: todos precisam ser somados (R$ 50,00)")
+    void pagamentosSimultaneos() throws Exception {
+        entrar();
+        cadastrosBasicos();
+        long saidaId = criar("/api/saidas", saida(1, 1));
+        long acertoId = api.post("/api/saidas/" + saidaId + "/devolucao",
+                "{\"itens\":[{\"produtoId\":1,\"devolvida\":4,\"avaria\":0},{\"produtoId\":2,\"devolvida\":3,\"avaria\":0}]}")
+                .corpo().path("id").asLong(); // líquido R$ 62,00
+
+        Callable<Integer> pagar = () -> api.post("/api/acertos/" + acertoId + "/pagamentos",
+                "{\"valor\":5.00,\"formaPagamento\":\"PIX\"}").status();
+        try (var executor = Executors.newFixedThreadPool(10)) {
+            for (Future<Integer> f : executor.invokeAll(java.util.Collections.nCopies(10, pagar))) {
+                assertThat(f.get()).isEqualTo(200);
+            }
+        }
+
+        BigDecimal pago = jdbc.queryForObject("SELECT valor_pago FROM acerto WHERE id = ?", BigDecimal.class, acertoId);
+        assertThat(pago).isEqualByComparingTo("50.00");
+    }
+
+    @Test
+    @DisplayName("CT58 – S1 pela API: a 6ª senha errada seguida recebe 429 (bloqueio temporário)")
+    void limiteDeTentativas() {
+        String email = "alvo-" + System.nanoTime() + "@teste.com";
+        for (int i = 0; i < 5; i++) {
+            assertThat(api.post("/api/auth/login", "{\"email\":\"" + email + "\",\"senha\":\"chute-" + i + "\"}").status())
+                    .isEqualTo(401);
+        }
+        var bloqueado = api.post("/api/auth/login", "{\"email\":\"" + email + "\",\"senha\":\"chute-6\"}");
+        assertThat(bloqueado.status()).isEqualTo(429);
+        assertThat(bloqueado.texto("mensagem")).contains("Muitas tentativas");
+    }
 }
