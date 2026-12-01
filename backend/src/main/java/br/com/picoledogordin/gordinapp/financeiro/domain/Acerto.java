@@ -31,7 +31,7 @@ public class Acerto {
     private BigDecimal valorLiquido;
 
     @Column(name = "valor_pago", nullable = false, precision = 10, scale = 2)
-    private BigDecimal valorPago = BigDecimal.ZERO;
+    private BigDecimal valorPago = BigDecimal.ZERO.setScale(2); // escala fixa: 0.00 (defeito D02)
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
