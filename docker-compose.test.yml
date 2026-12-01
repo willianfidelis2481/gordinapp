@@ -1,0 +1,14 @@
+# Banco descartável SÓ para os testes de integração (mvn verify).
+# Uso: docker compose -f docker-compose.test.yml up -d
+# Não usar este arquivo em produção.
+services:
+  db-teste:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: gordinapp_test
+      POSTGRES_USER: gordinapp
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:-gordinapp_test}
+    ports:
+      - "127.0.0.1:5432:5432"   # acessível só na própria máquina
+    tmpfs:
+      - /var/lib/postgresql/data   # dados apagados ao parar o container
