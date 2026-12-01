@@ -49,11 +49,11 @@ A pirâmide foi seguida de propósito: muitos testes unitários rápidos para as
 
 ```bash
 # 1) Testes unitários do back-end (não precisam de banco)
-cd backend && mvn test
+cd backend && ./mvnw test        # no Windows: .\mvnw test
 
 # 2) Unitários + integração (sobe um PostgreSQL descartável antes)
 docker compose -f docker-compose.test.yml up -d
-cd backend && mvn verify          # relatórios: target/surefire-reports, target/failsafe-reports, target/site/jacoco-it
+cd backend && ./mvnw verify        # relatórios: target/surefire-reports, target/failsafe-reports, target/site/jacoco-it
 
 # 3) Testes do front-end
 cd frontend && npm ci && npm test

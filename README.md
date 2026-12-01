@@ -66,7 +66,7 @@ Acesse `http://localhost` e entre com o `ADMIN_EMAIL` e a `ADMIN_SENHA` definido
 docker compose -f docker-compose.test.yml up -d
 
 # API (em outro terminal) – variáveis do .env exportadas, DB_URL=jdbc:postgresql://localhost:5432/gordinapp_test
-cd backend && mvn spring-boot:run
+cd backend && ./mvnw spring-boot:run
 
 # front-end (em outro terminal) – /api é repassado para localhost:8080
 cd frontend && npm ci && npm run dev      # http://localhost:5173
@@ -74,8 +74,11 @@ cd frontend && npm ci && npm run dev      # http://localhost:5173
 
 ## Testes
 
+O projeto traz o **Maven Wrapper** (`mvnw` / `mvnw.cmd`): basta ter o Java 21 instalado, sem instalar o Maven.
+No Windows use `.\mvnw`; no Linux, instale também o `unzip`.
+
 ```bash
-cd backend && mvn verify       # 30 unitários + 12 de integração (precisa do banco de teste)
+cd backend && ./mvnw verify     # 30 unitários + 12 de integração (precisa do banco de teste)
 cd frontend && npm test        # 7 testes
 cd e2e && npm install && E2E_EMAIL=... E2E_SENHA=... node fluxo-e2e.mjs   # 9 casos no navegador
 ```
