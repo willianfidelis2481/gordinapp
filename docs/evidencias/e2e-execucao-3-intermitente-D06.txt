@@ -1,0 +1,22 @@
+Execução 3 do E2E – 30/11/2026 – após as correções D04/D05/S1: 5 de 9 (falha intermitente)
+Resultado copiado da saída do terminal:
+
+✔ CT45 Login com senha errada mostra mensagem genérica
+✔ CT46 Login correto abre o painel do dia
+✔ CT47 Cadastro de sabores, vendedores e carrinhos pela interface
+✔ CT48 RN07 na tela: carrinho em manutenção não aparece para saída
+✔ CT49 Registrar saída do C01 com João (20 coco, 15 chocolate)
+✘ CT50 RN03 na tela: devolução maior que a saída bloqueia o botão
+   locator.waitFor: Timeout 30000ms exceeded.
+✘ CT51 Devolução correta gera o acerto: bruto R$ 76,00, comissão R$ 14,00, líquido R$ 62,00
+   valores do acerto incorretos
+✘ CT52 Pagamento parcial (R$ 20) e depois o restante quita o acerto
+   locator.waitFor: Timeout 30000ms exceeded.
+✘ CT53 Painel atualizado: vendido R$ 76,00, 28 picolés e nenhum pendente
+   indicadores do painel incorretos
+
+5 de 9 casos E2E passaram.
+
+Análise: ao repetir, passou 9 de 9 → falha intermitente. Investigação (prova com resposta atrasada de propósito):
+  antes da correção: 'logo após digitar: 4' / '3,5 s depois: 0' → a 2ª resposta da API apagava o que o usuário digitou.
+Defeito D06 (front-end): telas aplicavam respostas atrasadas e reiniciavam os campos. Corrigido em useCarregar.js e Devolucao.jsx.

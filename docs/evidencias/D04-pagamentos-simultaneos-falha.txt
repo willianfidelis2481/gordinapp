@@ -1,0 +1,10 @@
+Defeito D04 – evidência da falha (antes da correção), 30/11/2026
+Teste: CT54 (FluxoApiIT.pagamentosSimultaneos) – 10 pagamentos de R$ 5,00 enviados ao mesmo tempo
+
+br.com.picoledogordin.gordinapp.integracao.FluxoApiIT.pagamentosSimultaneos -- Time elapsed: 0.515 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 50.00
+ but was: 5.00
+	at br.com.picoledogordin.gordinapp.integracao.FluxoApiIT.pagamentosSimultaneos(FluxoApiIT.java:235)
+
