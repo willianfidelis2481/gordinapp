@@ -56,6 +56,11 @@ public class TratadorDeErros {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ErroResponse.de(ex.getMessage()));
     }
 
+    @ExceptionHandler(MuitasTentativasException.class)
+    public ResponseEntity<ErroResponse> muitasTentativas(MuitasTentativasException ex) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(ErroResponse.de(ex.getMessage()));
+    }
+
     /** Violação de restrição do banco (ex.: índice único de saída aberta, RN01/RN02). */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErroResponse> integridade(DataIntegrityViolationException ex) {
