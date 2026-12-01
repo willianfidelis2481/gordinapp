@@ -234,4 +234,17 @@ class FluxoApiIT {
         BigDecimal pago = jdbc.queryForObject("SELECT valor_pago FROM acerto WHERE id = ?", BigDecimal.class, acertoId);
         assertThat(pago).isEqualByComparingTo("50.00");
     }
+
+    @Test
+    @DisplayName("CT58 – S1 pela API: a 6ª senha errada seguida recebe 429 (bloqueio temporário)")
+    void limiteDeTentativas() {
+        String email = "alvo-" + System.nanoTime() + "@teste.com";
+        for (int i = 0; i < 5; i++) {
+            assertThat(api.post("/api/auth/login", "{\"email\":\"" + email + "\",\"senha\":\"chute-" + i + "\"}").status())
+                    .isEqualTo(401);
+        }
+        var bloqueado = api.post("/api/auth/login", "{\"email\":\"" + email + "\",\"senha\":\"chute-6\"}");
+        assertThat(bloqueado.status()).isEqualTo(429);
+        assertThat(bloqueado.texto("mensagem")).contains("Muitas tentativas");
+    }
 }
