@@ -1,4 +1,5 @@
 # GordinApp
+![CI](https://github.com/willianfidelis2481/gordinapp/actions/workflows/ci.yml/badge.svg)
 
 Sistema web para controle de saída, devolução e acerto dos carrinhos do **Picolé do Gordin**.
 Projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas – UNIFACISA.
