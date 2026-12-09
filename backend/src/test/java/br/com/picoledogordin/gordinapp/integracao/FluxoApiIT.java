@@ -247,4 +247,39 @@ class FluxoApiIT {
         assertThat(bloqueado.status()).isEqualTo(429);
         assertThat(bloqueado.texto("mensagem")).contains("Muitas tentativas");
     }
+
+    @Test
+    @DisplayName("CT59 – verificação de saúde responde sem login e sem expor dados")
+    void saude() {
+        var r = api.get("/api/public/saude");
+        assertThat(r.status()).isEqualTo(200);
+        assertThat(r.texto("status")).isEqualTo("ok");
+    }
+
+    @Test
+    @DisplayName("CT60 – rotas das telas devolvem a página do front-end; rota desconhecida continua bloqueada")
+    void rotasDoFrontEnd() throws Exception {
+        var http = java.net.http.HttpClient.newHttpClient();
+        for (String rota : List.of("/painel", "/saidas/nova", "/acertos/1", "/cadastros/produtos", "/login")) {
+            var resp = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://localhost:" + porta + rota)).build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).as(rota).isEqualTo(200);
+            assertThat(resp.body()).as(rota).contains("<div id=\"root\">");
+        }
+        var desconhecida = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://localhost:" + porta + "/actuator/env")).build(),
+                java.net.http.HttpResponse.BodyHandlers.ofString());
+        assertThat(desconhecida.statusCode()).isIn(401, 403);
+    }
+
+    @Test
+    @DisplayName("CT61 – respostas trazem cabeçalhos de segurança (CSP, anti-iframe, nosniff)")
+    void cabecalhosDeSeguranca() throws Exception {
+        var resp = java.net.http.HttpClient.newHttpClient().send(
+                java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://localhost:" + porta + "/painel")).build(),
+                java.net.http.HttpResponse.BodyHandlers.ofString());
+        assertThat(resp.headers().firstValue("Content-Security-Policy")).get().asString()
+                .contains("default-src 'self'", "frame-ancestors 'none'");
+        assertThat(resp.headers().firstValue("X-Frame-Options")).contains("DENY");
+        assertThat(resp.headers().firstValue("X-Content-Type-Options")).contains("nosniff");
+    }
 }

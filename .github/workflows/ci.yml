@@ -58,3 +58,12 @@ jobs:
           npm audit --audit-level=high
           npm test
           npm run build
+
+  imagem-render:
+    # Garante que a imagem usada no Render (front-end + API num container só) continua sendo construída
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir Dockerfile.render
+        run: docker build -f Dockerfile.render -t gordinapp-render:ci .
+
