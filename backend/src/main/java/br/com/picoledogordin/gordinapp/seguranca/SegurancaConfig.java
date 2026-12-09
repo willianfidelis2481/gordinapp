@@ -44,7 +44,13 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers("/api/**").hasRole("ADMIN")      // RN08
+                        // Telas do front-end (arquivos estáticos e rotas da SPA): públicas, os dados continuam protegidos na API
+                        .requestMatchers(HttpMethod.GET, SpaController.ROTAS).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/favicon.svg").permitAll()
                         .anyRequest().denyAll())
+                .headers(h -> h.contentSecurityPolicy(csp -> csp.policyDirectives(
+                        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                                + "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")))
                 .oauth2ResourceServer(o -> o.jwt(jwt -> jwt.jwtAuthenticationConverter(conversorDePerfis())));
         return http.build();
     }
