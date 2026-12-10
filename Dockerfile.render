@@ -1,0 +1,31 @@
+# Imagem única para o Render: o front-end (React) é compilado e servido pela própria API (Spring Boot).
+# Assim o sistema inteiro fica num endereço só. Para rodar localmente com 3 containers, use docker-compose.yml.
+
+# Etapa 1: compila as telas
+FROM node:22-alpine AS frontend
+WORKDIR /front
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+ENV VITE_API_URL=/api
+RUN npm run build
+
+# Etapa 2: compila a API, já com as telas dentro
+FROM maven:3.9.11-eclipse-temurin-21 AS backend
+WORKDIR /app
+COPY backend/pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY backend/src ./src
+COPY --from=frontend /front/dist ./src/main/resources/static
+RUN mvn -q -B -DskipTests package
+
+# Etapa 3: imagem final só com o Java necessário para rodar
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+RUN useradd --system --uid 1001 app
+COPY --from=backend /app/target/*.jar app.jar
+USER app
+# O plano gratuito tem 512 MB de memória: o Java usa no máximo 75% dela
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

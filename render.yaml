@@ -1,0 +1,48 @@
+# Blueprint do Render: cria o banco PostgreSQL e o serviço web do GordinApp (plano gratuito).
+# No Render: New → Blueprint → escolher este repositório. Ele pede ADMIN_EMAIL e ADMIN_SENHA.
+services:
+  - type: web
+    name: gordinapp
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/public/saude
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: gordinapp-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: gordinapp-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: gordinapp-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: gordinapp-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: gordinapp-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true        # o Render gera uma chave aleatória; ninguém precisa digitá-la
+      - key: ADMIN_EMAIL
+        sync: false                # informado no painel do Render, nunca no código
+      - key: ADMIN_SENHA
+        sync: false
+      - key: APP_DADOS_DEMO
+        value: "true"              # sabores, vendedores e carrinhos de exemplo para a avaliação
+
+databases:
+  - name: gordinapp-db
+    plan: free
+    region: virginia
+    databaseName: gordinapp
+    user: gordinapp

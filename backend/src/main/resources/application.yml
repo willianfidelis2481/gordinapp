@@ -4,7 +4,8 @@ spring:
   application:
     name: gordinapp
   datasource:
-    url: ${DB_URL}
+    # DB_URL completo (docker-compose) ou as partes separadas (Render: DB_HOST, DB_PORT, DB_NAME)
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:gordinapp}}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
   jpa:
@@ -15,6 +16,10 @@ spring:
     enabled: true
 
 server:
+  port: ${PORT:8080}                  # o Render informa a porta pela variável PORT
+  forward-headers-strategy: framework # respeita o HTTPS do proxy do Render
+  compression:
+    enabled: true
   error:
     include-stacktrace: never   # não expor detalhes internos em respostas de erro
     include-message: never
@@ -29,3 +34,5 @@ app:
   admin:
     email: ${ADMIN_EMAIL:}
     senha: ${ADMIN_SENHA:}
+  # Cadastra sabores, vendedores e carrinhos de exemplo quando o banco está vazio (só no ambiente de avaliação)
+  dados-demonstracao: ${APP_DADOS_DEMO:false}
