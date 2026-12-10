@@ -11,7 +11,7 @@ Projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas – UNIFAC
 
 | | |
 | --- | --- |
-| Aplicação no ar | **URL_DA_APLICACAO** |
+| Aplicação no ar | **https://gordinapp.onrender.com** |
 | Login | e-mail e senha de administrador enviados ao professor separadamente (nunca ficam no repositório) |
 | Primeiro acesso | o plano gratuito do Render "dorme" após 15 min sem uso: a primeira visita pode levar **até 1 minuto** para abrir |
 | Dados de exemplo | 5 sabores, 3 vendedores e 3 carrinhos já cadastrados (C03 em manutenção, para mostrar a regra RN07) |
